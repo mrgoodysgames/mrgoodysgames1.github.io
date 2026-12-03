@@ -1,1 +1,122 @@
 mrgaomkfajdsfhidsh.com
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <!-- Optimizes layout and disables accidental zooming on iPad -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <title>iPad Web Games</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --accent: #38bdf8;
+      --text: #f8fafc;
+    }
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    body {
+      margin: 0;
+      padding: 20px;
+      background: var(--bg);
+      color: var(--text);
+    }
+    header {
+      max-width: 1200px;
+      margin: 0 auto 20px auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: space-between;
+      align-items: center;
+    }
+    h1 { margin: 0; font-size: 1.5rem; }
+    #search {
+      padding: 12px 16px;
+      font-size: 16px; /* Prevents iOS Safari auto-zoom on focus */
+      border-radius: 10px;
+      border: 1px solid #334155;
+      background: var(--card);
+      color: var(--text);
+      width: 100%;
+      max-width: 350px;
+    }
+    #game-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+      gap: 15px;
+    }
+    .game-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px 15px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 90px;
+      border: 1px solid #334155;
+      transition: transform 0.1s, border-color 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .game-card:active {
+      transform: scale(0.96);
+      border-color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Game Portal (<span id="count">0</span>)</h1>
+    <input type="text" id="search" placeholder="Search games..." onkeyup="filterGames()">
+  </header>
+
+  <main id="game-grid"></main>
+
+  <script>
+    // ADD YOUR 400 GAMES HERE IN THIS FORMAT:
+    const games = [{ name: "deadshot", url: "https://deadshot.io" },
+                   { name: "wheelie life", url: "https://wheelielife.io" }              
+      { name: "2048", url: "https://play2048.co" },
+      { name: "Hextris", url: "https://hextris.io" },
+      { name: "Little Alchemy 2", url: "https://littlealchemy2.com" },
+      { name: "Slope", url: "https://github.io" },
+      { name: "Tetris", url: "https://github.io" }
+      // Copy and paste more { name: "Title", url: "Link" }, lines up to 400+
+    ];
+
+    const grid = document.getElementById("game-grid");
+    const count = document.getElementById("count");
+
+    function renderGames(list) {
+      grid.innerHTML = "";
+      count.textContent = list.length;
+      list.forEach(game => {
+        const a = document.createElement("a");
+        a.className = "game-card";
+        a.href = game.url;
+        a.target = "_blank";
+        a.rel = "noopener noreferrer";
+        a.textContent = game.name;
+        grid.appendChild(a);
+      });
+    }
+
+    function filterGames() {
+      const term = document.getElementById("search").value.toLowerCase();
+      const filtered = games.filter(g => g.name.toLowerCase().includes(term));
+      renderGames(filtered);
+    }
+
+    renderGames(games);
+  </script>
+
+</body>
+</html>
